@@ -9,4 +9,13 @@ This page serves as a kind of roadmap and TODO list for Packer 0.1. It should he
 * Output
 * Hooks
 
+* AWS
+* VirtualBox
+* VMware
+
+* Chef
+* Puppet
+* Shell
+
 Basically: a lot.
+
