@@ -50,12 +50,11 @@ From packer output get description of volume definition for docker container, _/
 Because of communication trouble packer will halt on installing chef step. To make it continue user needs to mount boot2docker vm directory /var/folders/yq/_h9bmb6x1qxb7p4_w5xhkgx80000gn/T/packer-docker198944115 to local machine.
 
 ```
-umount /var/folders/yq/_h9bmb6x1qxb7p4_w5xhkgx80000gn/T/${packer_dir}
 packer_dir=packer-docker198944115
+umount /var/folders/yq/_h9bmb6x1qxb7p4_w5xhkgx80000gn/T/${packer_dir}
 sshfs -p 2022 root@localhost:/var/folders/yq/_h9bmb6x1qxb7p4_w5xhkgx80000gn/T/${packer_dir} /var/folders/yq/_h9bmb6x1qxb7p4_w5xhkgx80000gn/T/${packer_dir}
 root@localhost's password:
 ```
 
 After mounting fs packer command will continue to build machine and finish the build.
-
 
