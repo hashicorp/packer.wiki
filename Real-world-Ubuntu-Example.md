@@ -7,7 +7,7 @@ Complaints:
 * on first boot, apt is not updated or upgraded or dist-upgraded
 * /etc/hosts is not managed (try: `sudo true`)
 
-Now, we should be able to manually edit /etc/cloud/cloud.cfg and capture the image in order to resolve these complaints.  Can we make Packer do this for us?
+Now, we could just manually edit `/etc/cloud/cloud.cfg` and capture the image in order to resolve these complaints.  Can we make Packer do this (and more) for us?  Note that cloud-init's ability to update packages will result in longer first boot times as the AMI gets more stale.
 
 # Package updates
 
