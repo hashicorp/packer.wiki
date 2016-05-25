@@ -37,7 +37,7 @@ You can do this manually or use Packer.
 
 Let's use Packer to both update the AMI, and make the AMI tell the new instance to update its packages on first boot:
 
-As above, run `update upgrade dist-upgrade` but include an edit to `/etc/cloud/cloud.cfg` to also perform this on first boot.  *How should this be performed?*
+As above, run `update upgrade dist-upgrade` but include an edit to `/etc/cloud/cloud.cfg` to also perform this on first boot.  *How should Packer perform the edit?*
 
 # /etc/hosts
 
