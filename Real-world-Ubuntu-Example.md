@@ -11,7 +11,33 @@ Now, we could just manually edit `/etc/cloud/cloud.cfg` and capture the image in
 
 # Package updates
 
-AMIs start to get stale the moment they are created.  This is not a big problem, but it's one we can solve pretty smoothly.  First, we will use Packer to generate an up-to-date AMI by installing the latest packages.  Then we will use Packer to edit `/etc/cloud/cloud.cfg` to make sure that our new AMI will have the latest packages even if it is booted months later.  In other words: Packer will bring the AMI up to date, and cloud-init will bring the machine (generated from the AMI) even further up to date.
+AMIs start to get stale the moment they are created.  At the very least, you will want to make sure security updates are applied before any machine goes into production.  This is not a big problem, and it is solved in many ways:
+
+## Scripted on first boot
+
+There are many ways to script a freshly booted AMI:
+
+* cloud-init
+* aws cli
+* chef
+* etc
+
+This *works* but it means that package upgrades take longer over time as the AMI gets stale.
+
+## New AMI
+
+1. boot the AMI
+2. update, upgrade, dist-upgrade
+3. save the AMI
+4. specify the new AMI for future instances
+
+You can do this manually or use Packer.
+
+## Both
+
+Let's use Packer to both update the AMI, and make the AMI tell the new instance to update its packages on first boot:
+
+As above, run `update upgrade dist-upgrade` but include an edit to `/etc/cloud/cloud.cfg` to also perform this on first boot.  *How should this be performed?*
 
 # /etc/hosts
 
