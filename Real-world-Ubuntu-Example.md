@@ -11,7 +11,7 @@ Now, we could just manually edit `/etc/cloud/cloud.cfg` and capture the image in
 
 # Package updates
 
-AMIs start to get stale the moment they are created.  This is not a big problem, but it's one we can solve pretty smoothly.  First, we will use Packer to generate an up-to-date AMI by installing the latest packages.  Then we will use Packer to edit /etc/cloud/cloud.cfg to make sure that our new AMI will have the latest packages even if it is booted months later.  In other words: Packer will bring the AMI up to date, and cloud-init will bring the machine (generated from the AMI) even further up to date.
+AMIs start to get stale the moment they are created.  This is not a big problem, but it's one we can solve pretty smoothly.  First, we will use Packer to generate an up-to-date AMI by installing the latest packages.  Then we will use Packer to edit `/etc/cloud/cloud.cfg` to make sure that our new AMI will have the latest packages even if it is booted months later.  In other words: Packer will bring the AMI up to date, and cloud-init will bring the machine (generated from the AMI) even further up to date.
 
 # /etc/hosts
 
