@@ -35,10 +35,12 @@ You can do this manually or use Packer.
 
 ## Both
 
-Let's use Packer to both update the AMI, and make the AMI tell the new instance to update its packages on first boot:
-
-As above, run `update upgrade dist-upgrade` but include an edit to `/etc/cloud/cloud.cfg` to also perform this on first boot.  *How should Packer perform the edit?*
+Let's use Packer to both update the AMI, and make the AMI tell the new instance to update its packages on first boot. As above, run `update upgrade dist-upgrade` but include an edit to `/etc/cloud/cloud.cfg` to also perform this on first boot.  
 
 # /etc/hosts
 
 If your hostname is not present in /etc/hosts, then some system utilities will complain or even misbehave (block for long timeouts, or worse).  The default Ubuntu 14.04 AMI does not automatically manage /etc/hosts for the user, expecting the user to make manual edits to match the expected environment: `sudo true` complains, if not on first boot then at least after a reboot.  Instead, for our purposes, we will want cloud-init to add an entry for 127.0.1.1 with the machine's hostname to /etc/hosts.  This is accomplished by setting `manage_etc_hosts: true` at the toplevel in `/etc/cloud/cloud.cfg`
+
+# Open Question
+
+*How should Packer perform the edits to /etc/cloud/cloud.cfg?* and edits generally.  `sed`?
