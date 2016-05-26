@@ -9,7 +9,7 @@ Complaints:
 
 # Package updates
 
-AMIs start to get stale the moment they are created.  At the very least, you will want to make sure security updates are applied before any machine goes into production.  This is not a big problem, and it is solved in many ways:
+AMIs become stale moments after they are created.  At the very least, you will want to make sure security updates are applied before any machine goes into production.  This is not a big problem, and it is solved in many ways:
 
 ## Scripted on first boot
 
