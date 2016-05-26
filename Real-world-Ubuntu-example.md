@@ -1,4 +1,4 @@
-The purpose of this page is work through a real-world example that touches on different cloud and Linux technologies.
+The purpose of this page is to work through a real-world example that touches on different cloud and Linux technologies.
 
 Start with: Official Ubuntu 14.04 AMI
 
