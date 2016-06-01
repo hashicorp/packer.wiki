@@ -45,3 +45,4 @@ We want cloud-init to add an entry for 127.0.1.1 with the machine's hostname to 
 
 * How should Packer perform the edits to `/etc/cloud/cloud.cfg`? 
 * and edits generally, `sed`?
+* Or always own the entire file?
